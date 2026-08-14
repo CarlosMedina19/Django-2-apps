@@ -1,0 +1,288 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    min-height: 100%;
+    background: radial-gradient(circle at top, #1a0526 0%, #09040f 45%, #050205 100%);
+    color: #e9e0ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+body {
+    padding: 2rem;
+}
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid rgba(160, 80, 255, 0.25);
+    border-radius: 24px;
+    background: rgba(10, 6, 18, 0.92);
+    box-shadow: 0 0 50px rgba(130, 55, 255, 0.16);
+    backdrop-filter: blur(12px);
+}
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(160, 80, 255, 0.18);
+}
+.encabezado img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 16px rgba(190, 110, 255, 0.5));
+}
+.encabezado h1 {
+    font-size: clamp(2rem, 2.5vw, 3rem);
+    color: #f6e7ff;
+    text-shadow: 0 0 18px rgba(189, 88, 255, 0.45);
+}
+.btn,
+.enlace-productos {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    color: #f7ebff;
+    border: 1px solid rgba(190, 120, 255, 0.55);
+    border-radius: 999px;
+    padding: 0.8rem 1.4rem;
+    background: rgba(81, 22, 139, 0.18);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover,
+.enlace-productos:hover {
+    transform: translateY(-2px);
+    background: rgba(190, 120, 255, 0.18);
+    box-shadow: 0 0 18px rgba(186, 88, 255, 0.35);
+}
+.btn-crear {
+    background: linear-gradient(135deg, rgba(148, 55, 255, 0.35), rgba(110, 35, 255, 0.2));
+}
+.btn-editar {
+    background: rgba(65, 24, 117, 0.18);
+}
+.btn-eliminar {
+    background: rgba(191, 35, 145, 0.24);
+    border-color: rgba(255, 44, 168, 0.55);
+}
+
+.aviso {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.2rem;
+    border-left: 4px solid #ff65d1;
+    background: rgba(77, 15, 45, 0.55);
+    color: #ffe3ff;
+    border-radius: 18px;
+}
+form {
+    display: grid;
+    gap: 1.2rem;
+}
+.form-grupo {
+    padding: 0.8rem 1rem;
+    border-radius: 18px;
+    background: rgba(97, 33, 155, 0.08);
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+.form-grupo:hover {
+    background: rgba(97, 33, 155, 0.14);
+    transform: translateY(-1px);
+}
+.form-grupo label {
+    font-weight: 700;
+    color: #d7c6ff;
+    position: relative;
+}
+.form-grupo label::after {
+    content: "✎";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 186, 255, 0.55);
+    font-size: 0.85rem;
+}
+input[type='text'],
+input[type='file'],
+textarea,
+select {
+    width: 100%;
+    border: 1px solid rgba(179, 113, 255, 0.3);
+    border-radius: 16px;
+    padding: 0.95rem 1rem;
+    background: rgba(20, 10, 32, 0.78);
+    color: #f4ebff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+input[type='text']:focus,
+textarea:focus,
+select:focus,
+input[type='file']:focus {
+    border-color: #b16cff;
+    box-shadow: 0 0 18px rgba(177, 108, 255, 0.18);
+}
+button.btn {
+    cursor: pointer;
+    min-width: 140px;
+}
+button.btn.btn-crear {
+    background: linear-gradient(135deg, rgba(148, 55, 255, 0.35), rgba(110, 35, 255, 0.25));
+}
+button.btn.btn-crear:hover {
+    background: linear-gradient(135deg, rgba(190, 90, 255, 0.42), rgba(140, 55, 255, 0.3));
+    box-shadow: 0 0 20px rgba(190, 90, 255, 0.28);
+}
+#vista-previa {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid rgba(169, 87, 255, 0.28);
+    box-shadow: inset 0 0 16px rgba(94, 40, 212, 0.12);
+}
+
+.form-grupo {
+    display: grid;
+    gap: 0.6rem;
+}
+.form-grupo label {
+    font-weight: 700;
+    color: #d7c6ff;
+}
+input[type='text'],
+input[type='file'],
+textarea,
+select {
+    width: 100%;
+    border: 1px solid rgba(179, 113, 255, 0.3);
+    border-radius: 16px;
+    padding: 0.95rem 1rem;
+    background: rgba(20, 10, 32, 0.78);
+    color: #f4ebff;
+    outline: none;
+}
+input[type='text']:focus,
+textarea:focus,
+select:focus,
+input[type='file']:focus {
+    border-color: #b16cff;
+    box-shadow: 0 0 18px rgba(177, 108, 255, 0.18);
+}
+button.btn {
+    cursor: pointer;
+    min-width: 140px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background: rgba(14, 5, 27, 0.92);
+    border: 1px solid rgba(145, 68, 255, 0.18);
+    border-radius: 18px;
+    overflow: hidden;
+}
+th,
+td {
+    padding: 1rem 1.1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(132, 75, 255, 0.12);
+}
+thead th {
+    background: rgba(28, 9, 52, 0.9);
+    color: #e9ddff;
+    font-weight: 700;
+}
+tbody tr:hover {
+    background: rgba(94, 40, 212, 0.12);
+}
+td.acciones {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+td[colspan] {
+    color: #c5b2ff;
+}
+.tarjeta {
+    max-width: 320px;
+    border: 1px solid rgba(169, 87, 255, 0.25);
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(22, 9, 45, 0.95), rgba(11, 3, 22, 0.95));
+    box-shadow: 0 0 30px rgba(186, 88, 255, 0.15);
+    margin: 0.9rem;
+}
+.tarjeta img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #14051e;
+}
+.tarjeta-info {
+    padding: 1.2rem;
+}
+.tarjeta-info h3 {
+    margin-bottom: 0.75rem;
+    color: #f4e9ff;
+    font-size: 1.3rem;
+}
+.categoria-tag {
+    display: inline-block;
+    margin-bottom: 0.85rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(107, 42, 168, 0.22);
+    color: #d5bcff;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+}
+.precio {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffb4ff;
+}
+.vista-previa {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 18px;
+    margin-top: 0.85rem;
+    border: 1px solid rgba(169, 87, 255, 0.24);
+    box-shadow: inset 0 0 18px rgba(94, 40, 212, 0.12);
+}
+@media (max-width: 860px) {
+    .contenedor {
+        padding: 1.4rem;
+    }
+    .encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    table, .tarjeta {
+        font-size: 0.95rem;
+    }
+}
+@media (max-width: 640px) {
+    body {
+        padding: 1rem;
+    }
+    .contenedor {
+        padding: 1.2rem;
+    }
+    .btn,
+    .enlace-productos {
+        width: 100%;
+        text-align: center;
+    }
+    td.acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
